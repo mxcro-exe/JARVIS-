@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="JARVIS Offline-First Desktop and Android AI Assistant">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060a1c"/>
+      <stop offset="0.55" stop-color="#141b47"/>
+      <stop offset="1" stop-color="#062c3b"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="1200" height="360" rx="28"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .float { animation: float 6s ease-in-out infinite; }
+    .late { animation-delay: -3s; }
+    .orbit { animation: orbit 14s linear infinite; transform-origin: center; }
+    .pulse { animation: pulse 2.8s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .float, .orbit, .pulse { animation: none; } }
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <circle class="float" cx="1075" cy="44" r="150" fill="#a78bfa" opacity="0.16"/>
+    <circle class="float late" cx="775" cy="368" r="135" fill="#38bdf8" opacity="0.14"/>
+    <circle class="float late" cx="44" cy="24" r="92" fill="#34d399" opacity="0.12"/>
+  </g>
+  <text x="72" y="148" font-size="72" font-weight="800" fill="#ffffff">J.A.R.V.I.S <tspan fill="url(#ink)">AI</tspan></text>
+  <text x="74" y="198" font-size="25" fill="#c7d2fe">Offline-first Windows desktop &amp; Wireless ADB assistant.</text>
+  <g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle">
+    <rect x="74" y="238" width="160" height="40" rx="20" fill="#ffffff" opacity="0.12"/><text x="154" y="264">Ollama + Qwen3</text>
+    <rect x="248" y="238" width="174" height="40" rx="20" fill="#ffffff" opacity="0.12"/><text x="335" y="264">Voice + Gestures</text>
+    <rect x="436" y="238" width="154" height="40" rx="20" fill="#ffffff" opacity="0.12"/><text x="513" y="264">Wireless ADB</text>
+  </g>
+  <g transform="translate(990 182)">
+    <circle r="96" fill="#ffffff" opacity="0.05"/>
+    <circle class="orbit" r="80" fill="none" stroke="url(#ink)" stroke-width="5" stroke-dasharray="60 20 18 20" stroke-linecap="round"/>
+    <circle r="58" fill="none" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="3" stroke-dasharray="8 8"/>
+    <circle r="38" fill="#0d1738" stroke="url(#ink)" stroke-width="3"/>
+    <rect x="-18" y="-8" width="5" height="16" rx="2.5" fill="#38bdf8" class="pulse"/>
+    <rect x="-9" y="-16" width="5" height="32" rx="2.5" fill="#a78bfa" class="pulse"/>
+    <rect x="0" y="-22" width="5" height="44" rx="2.5" fill="#ffffff" class="pulse"/>
+    <rect x="9" y="-14" width="5" height="28" rx="2.5" fill="#34d399" class="pulse"/>
+    <rect x="18" y="-7" width="5" height="14" rx="2.5" fill="#38bdf8" class="pulse"/>
+  </g>
+</svg>
