@@ -1,50 +1,139 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="JARVIS Offline-First Desktop and Android AI Assistant">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="JARVIS Holographic HUD and Hardware Command Dossier">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#060a1c"/>
-      <stop offset="0.55" stop-color="#141b47"/>
-      <stop offset="1" stop-color="#062c3b"/>
-    </linearGradient>
-    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#38bdf8"/>
-      <stop offset="0.5" stop-color="#a78bfa"/>
-      <stop offset="1" stop-color="#34d399"/>
-    </linearGradient>
-    <clipPath id="card"><rect width="1200" height="360" rx="28"/></clipPath>
+    <radialGradient id="hudGlow" cx="76%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#0369a1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreOrb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="45%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cyanBloom" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="hudClip">
+      <rect width="1200" height="360" rx="18"/>
+    </clipPath>
   </defs>
   <style>
-    text { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    .float { animation: float 6s ease-in-out infinite; }
-    .late { animation-delay: -3s; }
-    .orbit { animation: orbit 14s linear infinite; transform-origin: center; }
-    .pulse { animation: pulse 2.8s ease-in-out infinite; }
-    @keyframes float { 50% { transform: translateY(-10px); } }
-    @keyframes orbit { to { transform: rotate(360deg); } }
-    @keyframes pulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { .float, .orbit, .pulse { animation: none; } }
+    text { font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .spin-cw { transform-origin: 915px 180px; animation: rotCw 28s linear infinite; }
+    .spin-ccw { transform-origin: 915px 180px; animation: rotCcw 19s linear infinite; }
+    .orb-pulse { transform-origin: 915px 180px; animation: orbBeat 2.8s ease-in-out infinite; }
+    @keyframes rotCw { to { transform: rotate(360deg); } }
+    @keyframes rotCcw { to { transform: rotate(-360deg); } }
+    @keyframes orbBeat { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.12); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .spin-cw, .spin-ccw, .orb-pulse { animation: none; }
+    }
   </style>
-  <g clip-path="url(#card)">
-    <rect width="1200" height="360" fill="url(#bg)"/>
-    <circle class="float" cx="1075" cy="44" r="150" fill="#a78bfa" opacity="0.16"/>
-    <circle class="float late" cx="775" cy="368" r="135" fill="#38bdf8" opacity="0.14"/>
-    <circle class="float late" cx="44" cy="24" r="92" fill="#34d399" opacity="0.12"/>
-  </g>
-  <text x="72" y="148" font-size="72" font-weight="800" fill="#ffffff">J.A.R.V.I.S <tspan fill="url(#ink)">AI</tspan></text>
-  <text x="74" y="198" font-size="25" fill="#c7d2fe">Offline-first Windows desktop &amp; Wireless ADB assistant.</text>
-  <g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle">
-    <rect x="74" y="238" width="160" height="40" rx="20" fill="#ffffff" opacity="0.12"/><text x="154" y="264">Ollama + Qwen3</text>
-    <rect x="248" y="238" width="174" height="40" rx="20" fill="#ffffff" opacity="0.12"/><text x="335" y="264">Voice + Gestures</text>
-    <rect x="436" y="238" width="154" height="40" rx="20" fill="#ffffff" opacity="0.12"/><text x="513" y="264">Wireless ADB</text>
-  </g>
-  <g transform="translate(990 182)">
-    <circle r="96" fill="#ffffff" opacity="0.05"/>
-    <circle class="orbit" r="80" fill="none" stroke="url(#ink)" stroke-width="5" stroke-dasharray="60 20 18 20" stroke-linecap="round"/>
-    <circle r="58" fill="none" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="3" stroke-dasharray="8 8"/>
-    <circle r="38" fill="#0d1738" stroke="url(#ink)" stroke-width="3"/>
-    <rect x="-18" y="-8" width="5" height="16" rx="2.5" fill="#38bdf8" class="pulse"/>
-    <rect x="-9" y="-16" width="5" height="32" rx="2.5" fill="#a78bfa" class="pulse"/>
-    <rect x="0" y="-22" width="5" height="44" rx="2.5" fill="#ffffff" class="pulse"/>
-    <rect x="9" y="-14" width="5" height="28" rx="2.5" fill="#34d399" class="pulse"/>
-    <rect x="18" y="-7" width="5" height="14" rx="2.5" fill="#38bdf8" class="pulse"/>
+
+  <g clip-path="url(#hudClip)">
+    <!-- Deep Void #050814 -->
+    <rect width="1200" height="360" fill="#050814"/>
+    <rect width="1200" height="360" fill="url(#hudGlow)"/>
+
+    <!-- Subtle Horizontal Scanlines -->
+    <g stroke="#22d3ee" stroke-opacity="0.04" stroke-width="1">
+      <line x1="0" y1="60" x2="1200" y2="60"/>
+      <line x1="0" y1="120" x2="1200" y2="120"/>
+      <line x1="0" y1="180" x2="1200" y2="180"/>
+      <line x1="0" y1="240" x2="1200" y2="240"/>
+      <line x1="0" y1="300" x2="1200" y2="300"/>
+    </g>
+
+    <!-- Corner Targeting Reticles -->
+    <g stroke="#22d3ee" stroke-width="2" fill="none" opacity="0.8">
+      <!-- Top-Left -->
+      <path d="M 18 50 L 18 18 L 50 18"/>
+      <line x1="26" y1="26" x2="34" y2="26" stroke-width="1.2"/>
+      <!-- Top-Right -->
+      <path d="M 1150 18 L 1182 18 L 1182 50"/>
+      <line x1="1166" y1="26" x2="1174" y2="26" stroke-width="1.2"/>
+      <!-- Bottom-Left -->
+      <path d="M 18 310 L 18 342 L 50 342"/>
+      <line x1="26" y1="334" x2="34" y2="334" stroke-width="1.2"/>
+      <!-- Bottom-Right -->
+      <path d="M 1150 342 L 1182 342 L 1182 310"/>
+      <line x1="1166" y1="334" x2="1174" y2="334" stroke-width="1.2"/>
+    </g>
+
+    <!-- Top HUD Telemetry Strip -->
+    <text x="56" y="48" font-size="11" font-weight="700" fill="#22d3ee" letter-spacing="1.8">HUD.SYS // 10-PHASE OFFLINE DESKTOP &amp; ANDROID COMMAND CORE</text>
+    <text x="1144" y="48" text-anchor="end" font-size="10.5" fill="#64748b">EN  ·  தமிழ்  ·  TANGLISH</text>
+
+    <!-- Main Holographic Title -->
+    <text x="54" y="122" class="sans" font-size="68" font-weight="900" fill="#f8fafc" letter-spacing="6">J.A.R.V.I.S.</text>
+    <text x="58" y="158" class="sans" font-size="16.5" font-weight="500" fill="#94a3b8">Local LLM Tool Calling  ·  PySide6 Orb &amp; 8-Tab Hologram  ·  3-Tier Safety Gate</text>
+
+    <!-- Left Telemetry Readout Matrix (4 Crisp Labels) -->
+    <g transform="translate(56, 194)">
+      <!-- Ollama Qwen3 -->
+      <rect x="0" y="0" width="234" height="54" rx="8" fill="#0b132b" fill-opacity="0.9" stroke="#22d3ee" stroke-opacity="0.4"/>
+      <circle cx="16" cy="20" r="4" fill="#22d3ee" filter="url(#cyanBloom)"/>
+      <text x="28" y="24" font-size="13" font-weight="700" fill="#f0f9ff">Ollama Qwen3</text>
+      <text x="28" y="41" font-size="10.5" fill="#7dd3fc">4B / 8B Router + Agent</text>
+
+      <!-- CPU Voice -->
+      <rect x="248" y="0" width="234" height="54" rx="8" fill="#0b132b" fill-opacity="0.9" stroke="#3b82f6" stroke-opacity="0.45"/>
+      <circle cx="264" cy="20" r="4" fill="#60a5fa"/>
+      <text x="276" y="24" font-size="13" font-weight="700" fill="#f0f9ff">CPU Voice</text>
+      <text x="276" y="41" font-size="10.5" fill="#93c5fd">WakeWord + Whisper + Piper</text>
+
+      <!-- MediaPipe -->
+      <rect x="0" y="66" width="234" height="54" rx="8" fill="#0b132b" fill-opacity="0.9" stroke="#14b8a6" stroke-opacity="0.45"/>
+      <circle cx="16" cy="86" r="4" fill="#2dd4bf"/>
+      <text x="28" y="90" font-size="13" font-weight="700" fill="#f0f9ff">MediaPipe</text>
+      <text x="28" y="107" font-size="10.5" fill="#5eead4">Hand Gestures + Screen OCR</text>
+
+      <!-- ADB -->
+      <rect x="248" y="66" width="234" height="54" rx="8" fill="#0b132b" fill-opacity="0.9" stroke="#f59e0b" stroke-opacity="0.45"/>
+      <circle cx="264" cy="86" r="4" fill="#fbbf24"/>
+      <text x="276" y="90" font-size="13" font-weight="700" fill="#f0f9ff">ADB</text>
+      <text x="276" y="107" font-size="10.5" fill="#fde68a">Wireless + scrcpy + Guard</text>
+    </g>
+
+    <!-- Leader Line to Holographic Radar Core -->
+    <polyline points="548,254 662,254 714,180 764,180" fill="none" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.4"/>
+    <circle cx="548" cy="254" r="3.5" fill="#22d3ee"/>
+
+    <!-- Right-Side Concentric Radar Rings & Glowing Arc Gauge -->
+    <g>
+      <!-- Outer static crosshair ticks -->
+      <line x1="752" y1="180" x2="1078" y2="180" stroke="#38bdf8" stroke-opacity="0.2" stroke-width="1"/>
+      <line x1="915" y1="22" x2="915" y2="338" stroke="#38bdf8" stroke-opacity="0.2" stroke-width="1"/>
+
+      <!-- Concentric Dashed Radar Rings -->
+      <circle class="spin-cw" cx="915" cy="180" r="144" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="10 8" stroke-opacity="0.5"/>
+      <circle class="spin-ccw" cx="915" cy="180" r="112" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 10" stroke-opacity="0.65"/>
+      <circle class="spin-cw" cx="915" cy="180" r="78" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="18 6 4 6" stroke-opacity="0.55"/>
+      <circle cx="915" cy="180" r="46" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-opacity="0.7"/>
+
+      <!-- Glowing Segmented Arc Gauge -->
+      <path d="M 812 96 A 132 132 0 0 1 1036 126" fill="none" stroke="#22d3ee" stroke-width="6" stroke-linecap="round" filter="url(#cyanBloom)"/>
+      <path d="M 1020 262 A 132 132 0 0 1 820 272" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+      <path d="M 832 140 A 96 96 0 0 1 915 84" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" filter="url(#cyanBloom)"/>
+
+      <!-- Glowing Central Orb Core -->
+      <circle class="orb-pulse" cx="915" cy="180" r="28" fill="url(#coreOrb)" filter="url(#cyanBloom)"/>
+      <circle cx="915" cy="180" r="12" fill="#e0f2fe"/>
+
+      <!-- HUD Ring Telemetry Callouts -->
+      <text x="1064" y="106" font-size="10.5" font-weight="700" fill="#22d3ee">PYSIDE6 ORB</text>
+      <text x="1064" y="121" font-size="9.5" fill="#94a3b8">8-TAB HOLOGRAM</text>
+
+      <text x="1064" y="250" font-size="10.5" font-weight="700" fill="#fbbf24">FLAG_SECURE</text>
+      <text x="1064" y="265" font-size="9.5" fill="#94a3b8">3-TIER RISK GATE</text>
+
+      <text x="752" y="106" text-anchor="end" font-size="10.5" font-weight="700" fill="#38bdf8">OFFLINE-FIRST</text>
+      <text x="752" y="121" text-anchor="end" font-size="9.5" fill="#94a3b8">KEYRING + KILL SW</text>
+    </g>
   </g>
 </svg>

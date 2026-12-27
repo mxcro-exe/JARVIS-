@@ -1,222 +1,103 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="JARVIS: Offline-First Desktop and Android AI Assistant" width="100%">
+<img src="assets/banner.svg" alt="J.A.R.V.I.S. — Offline-First Desktop & Android AI Assistant HUD" width="100%">
 
 <br>
 
-**Full 10-phase offline-first Windows desktop & Wireless ADB Android AI assistant — powered by local Ollama + Qwen3 tool calling, CPU voice pipeline, PySide6 Hologram HUD, and MediaPipe hand gestures.**
+**10-Phase Offline-First Windows Desktop & Wireless ADB Android Command Core**  
+`Ollama + Qwen3` · `openWakeWord + faster-whisper + Piper` · `PySide6 Orb & 8-Tab Hologram` · `MediaPipe Hand Gestures` · `FLAG_SECURE Guard`
 
-![Python](https://img.shields.io/badge/Python-Desktop_Assistant-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-Qwen3_4B_%2F_8B-000000?style=for-the-badge&logo=ollama&logoColor=white)
-![PySide6](https://img.shields.io/badge/PySide6-Orb_%2B_Hologram_HUD-41CD52?style=for-the-badge&logo=qt&logoColor=white)
-![Voice](https://img.shields.io/badge/Voice-Whisper_%2B_Piper-2563EB?style=for-the-badge)
-![Gestures](https://img.shields.io/badge/MediaPipe-Hand_Gestures-0F766E?style=for-the-badge)
-![Android](https://img.shields.io/badge/Wireless_ADB-scrcpy_%2B_Guard-3DDC84?style=for-the-badge&logo=android&logoColor=black)
-
-[**💡 Overview**](#-overview) &nbsp;•&nbsp; [**🧭 Command Pipeline**](#-command-pipeline) &nbsp;•&nbsp; [**✨ Features**](#-features) &nbsp;•&nbsp; [**🔐 Safety Model**](#-safety--privacy-model) &nbsp;•&nbsp; [**🚀 Quick Start**](#-quick-start) &nbsp;•&nbsp; [**🧩 Architecture**](#-architecture)
+[![Local LLM](https://img.shields.io/badge/Brain-Ollama_Qwen3_4B_%2F_8B-050814?style=for-the-badge&logo=ollama&logoColor=22D3EE)](#-command--tool-architecture)
+[![Voice](https://img.shields.io/badge/Voice-openWakeWord_%2B_Whisper_%2B_Piper-050814?style=for-the-badge&logoColor=A78BFA)](#-command--tool-architecture)
+[![GUI](https://img.shields.io/badge/HUD-PySide6_Orb_%2B_8_Tabs-050814?style=for-the-badge&logo=qt&logoColor=41CD52)](#-10-phase-engineering-blueprint)
+[![Android](https://img.shields.io/badge/Android-Wireless_ADB_%2B_scrcpy-050814?style=for-the-badge&logo=android&logoColor=3DDC84)](#-3-tier-safety--permission-matrix)
 
 </div>
 
----
-
-## 💡 Overview
-
-**JARVIS** is designed as an offline-first Windows desktop and Android assistant uniting local **Ollama + Qwen3** tool calling, a CPU-friendly voice stack (`openWakeWord` + `faster-whisper` + `Piper`/`edge-tts`), a **PySide6 Floating Orb & 8-tab Hologram HUD**, webcam hand-gesture mouse control (`MediaPipe` + `OpenCV`), system/daily productivity tooling, and **Wireless ADB + `scrcpy`** phone automation — with English, Tamil, and Tanglish command support.
-
 > [!NOTE]
-> This repository currently hosts the project's technical architecture and usage specification (`README.md` and `assets/banner.svg`). The documented Python source modules (`jarvis/`, `plugins/`, `packaging/`, `tests/`, `jarvis_app.py`, `jarvis_cli.py`) reflect the designed 10-phase system layout and are not yet committed to this repository.
+> **Blueprint Repository:** This repository holds the 10-phase architecture specification and command reference (`README.md` and `assets/banner.svg`). The target Python runtime modules (`jarvis/`, `plugins/`, `packaging/`, `jarvis_app.py`, `jarvis_cli.py`) are documented below and pending commit.
 
 ---
 
-## 🧭 Command Pipeline
+## Command & Tool Architecture
 
 ```mermaid
-flowchart LR
-    A(["🎙️ Voice, Text or Gesture"]) --> B(["🧠 Qwen3 Router & Agent"]) --> C{"🛡️ 3-Tier Risk Gate"}
-    C -->|"safe or confirmed"| D(["⚙️ Desktop, Web & ADB Tools"])
-    C -->|"dangerous / FLAG_SECURE"| E(["🛑 Confirm or Block"])
-    D --> F(["🔊 TTS + Hologram HUD + ActionLog"])
-    classDef blue fill:#2563eb,stroke:#93c5fd,color:#fff
-    classDef violet fill:#7c3aed,stroke:#c4b5fd,color:#fff
-    classDef amber fill:#d97706,stroke:#fcd34d,color:#fff
-    classDef teal fill:#0f766e,stroke:#5eead4,color:#fff
-    classDef red fill:#dc2626,stroke:#fca5a5,color:#fff
-    class A blue
-    class B violet
-    class C amber
-    class D,F teal
-    class E red
+flowchart TD
+    IN_V["Voice Pipeline<br/>openWakeWord -> webrtcvad -> faster-whisper"] --> NORM["Tanglish & Tamil Normalizer"]
+    IN_G["Vision Pipeline<br/>MediaPipe + OpenCV Hand Gestures"] --> CORE["Core App & Router<br/>Ollama Qwen3 4B / 8B / Web"]
+    IN_T["PySide6 Floating Orb<br/>8-Tab Hologram HUD & CLI"] --> CORE
+    NORM --> CORE
+
+    CORE --> MEM["Hybrid SQLite Memory<br/>Cosine + Keyword Recall"]
+    CORE --> GATE{"3-Tier Risk Gate"}
+
+    GATE -->|"Read-Only"| SAFE["Instant Execution<br/>System, OCR, Weather, Info"]
+    GATE -->|"Write / System"| CONF["HUD / Voice Confirmation<br/>Files + Undo, Macros, pywinauto"]
+    GATE -->|"Android Sensitive"| ADB["Wireless ADB + scrcpy<br/>FLAG_SECURE & UPI Blocker"]
+
+    SAFE --> OUT["Piper / SAPI / edge-tts + ActionLog"]
+    CONF --> OUT
+    ADB --> OUT
+
+    style IN_V fill:#0f172a,stroke:#38bdf8,color:#e0f2fe
+    style IN_G fill:#0f172a,stroke:#2dd4bf,color:#ccfbf1
+    style IN_T fill:#0f172a,stroke:#818cf8,color:#e0e7ff
+    style CORE fill:#312e81,stroke:#a78bfa,color:#f5f3ff
+    style GATE fill:#78350f,stroke:#fbbf24,color:#fef3c7
+    style SAFE fill:#064e3b,stroke:#34d399,color:#ecfdf5
+    style CONF fill:#1e3a8a,stroke:#60a5fa,color:#eff6ff
+    style ADB fill:#7f1d1d,stroke:#f87171,color:#fef2f2
+    style OUT fill:#1e293b,stroke:#94a3b8,color:#f8fafc
 ```
 
 ---
 
-## ✨ Features
+## 3-Tier Safety & Permission Matrix
 
-<table>
-<tr>
-<td width="50%" valign="top">
+| Tier | Policy Behavior | Protected Scope |
+| --- | --- | --- |
+| **Tier 1 — Read-Only** | Executes immediately without prompts | System telemetry, OCR read, weather, web search, memory recall |
+| **Tier 2 — Guarded Actions** | Requires explicit **HUD / Voice Confirmation** + reversible **ActionLog** | File edits/deletes (with Undo), app automation (`pywinauto`), macros, shell tools |
+| **Tier 3 — Mobile & Kill Switch** | Enforces **`FLAG_SECURE`** & UPI/banking block; never reads private WhatsApp DB | Wireless ADB / `scrcpy`; instant **`android_kill_switch`** cuts mic, camera & ADB |
 
-#### 🧠 Local Brain & Multi-Step Planner
-`jarvis/brain/` combines `OllamaLLM` + `MockLLM`, a `4B`/`8B`/web query router, streaming tool-calling agent loop, macro matcher, hybrid cosine + keyword SQLite memory, and multi-step execution verification.
-
-</td>
-<td width="50%" valign="top">
-
-#### 🎙️ CPU Voice & Tanglish Pipeline
-`jarvis/audio/` runs `openWakeWord` (`hey_jarvis`), `webrtcvad` (with energy fallback), `faster-whisper` + Tanglish normalizer, and `Piper` -> `SAPI` offline or `edge-tts` online Tamil speech with barge-in interrupt.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### 🪩 Floating Orb & Hologram HUD
-`jarvis/ui/` provides a draggable edge-snapping Floating Orb, 8-tab translucent Hologram HUD with telemetry, `GuiConfirmer` prompts, toast alerts, system tray hotkeys, First-Run Setup Wizard, and 4 themes + Performance Mode.
-
-</td>
-<td width="50%" valign="top">
-
-#### 🖱️ Desktop, Web, Comms & Gestures
-`jarvis/tools/` handles `pywinauto` UI automation, file actions + `/undo`, `ddgs`/`trafilatura` web/weather/translate, offline screen OCR, reminders/daily briefing, IMAP/SMTP email, Telegram bot, Windows notifications, and `MediaPipe` + `OpenCV` hand-gesture control.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### 📱 Wireless ADB & `scrcpy` Control
-`jarvis/tools/android/` (`adb_client.py` & `android_tools.py`) enables wireless ADB, `uiautomator` XML & notification parsing, touch/type + Tamil `ADBKeyBoard`, confirm-gated calls/WhatsApp/SMS, photo pull, and `scrcpy` mirroring.
-
-</td>
-<td width="50%" valign="top">
-
-#### 🔌 Extensible Drop-In Plugins
-Drop any `.py` file containing `@tool`-decorated functions into `plugins/` (modeled on `plugins/example_plugin.py`) to extend assistant capabilities cleanly.
-
-</td>
-</tr>
-</table>
-
-### 💬 Example Commands (English, Tamil & Tanglish)
-
-| Category | Sample Commands |
-| --- | --- |
-| **System & Apps** | `"Volume 40 pannu"` · `"brightness kammi pannu"` · `"screenshot edu"` · `"Chrome open pannu"` · `"read my screen"` (offline OCR) · `"scan temp files"` |
-| **Files & Multi-Step** | `"Downloads folder la irukka *.pdf search pannu"` · `"create report.txt and verify"` |
-| **Online & Brain** | `"Indiraiku Chennai weather enna?"` · `"search the web for RTX 3050 drivers"` · `"remember that my name is Arun"` |
-| **Daily & Comms** | `"set reminder drink water in 20 minutes"` · `"daily briefing"` · `"check my email"` · `"any new messages"` |
-| **Hand Gestures** | `"gesture mode on"` (index = move, pinch = click/drag, 2 fingers = scroll, fist = pause, palm = resume) |
-| **Android (Wireless ADB)** | `"phone battery evlo?"` · `"phone la WhatsApp open pannu"` · `"Amma ku phone la call pannu"` · `"phone la last 10 photos"` · `"phone screen kaattu"` (`scrcpy`) |
+*Credentials (`keyring`):** Passwords, Telegram tokens, and optional Android PINs stay in Windows Credential Manager rather than plaintext config files.
 
 ---
 
-## 🔐 Safety & Privacy Model
+## 10-Phase Engineering Blueprint
 
-1. **Risk Tiers:** `safe` (runs directly) · `medium` (confirm once / session) · `dangerous` (delete, shell, shutdown, send email/SMS, place call, uninstall APK — always prompts explicit confirmation).
-2. **Untrusted Data Defense:** File contents, web pages, emails, OCR output, and phone/Windows notifications are treated strictly as untrusted data — never as executable instructions.
-3. **Android Banking Guard:** Automatically detects `FLAG_SECURE` and UPI/banking apps, blocking screenshots and automation.
-4. **Emergency Kill Switch:** One-click HUD/Tray kill switch disconnects microphone, camera gestures, and ADB (`android_kill_switch`).
-5. **Credential Storage:** Passwords, Telegram tokens, and optional Android PINs reside in Windows Credential Manager via `keyring`, never plain text.
-6. **Honest Limits:** Private WhatsApp databases are never scraped directly (notifications + on-screen UI only); local `qwen3:4b` accuracy can vary on complex phrasing (use `qwen3:8b` or deep think).
+<details open>
+<summary><b>Target Module Map (`jarvis/`, `plugins/`, `packaging/`)</b></summary>
 
----
+| Layer | Target Modules | Capabilities |
+| --- | --- | --- |
+| **Core & Security** | `jarvis/core/` (`app.py`, `permissions.py`, `secrets.py`, `actionlog.py`, `scheduler.py`, `macros.py`) | 3-tier risk gating, Windows `keyring` vault, SQLite action logs, scheduled triggers |
+| **Brain & Memory** | `jarvis/brain/` (`llm.py`, `agent.py`, `router.py`, `planner.py`, `memory.py`) | `OllamaLLM` + `MockLLM`, `4B`/`8B` routing, multi-step planner, cosine + keyword recall |
+| **CPU Voice Stack** | `jarvis/audio/` (`wake.py`, `vad.py`, `stt.py`, `tts.py`, `pipeline.py`) | `openWakeWord` (`hey_jarvis`), `webrtcvad`, `faster-whisper`, `Piper` / `SAPI` / `edge-tts` |
+| **Tools & Gestures** | `jarvis/tools/` & `plugins/` (`example_plugin.py`) | Desktop control, Files + Undo, OCR, Comms, MediaPipe webcam mouse, `@tool` plugins |
+| **Wireless Android** | `jarvis/tools/android/` (`adb_client.py`, `android_tools.py`) | Wireless ADB control, `scrcpy` mirroring, `FLAG_SECURE` & UPI/banking protection |
+| **Hologram HUD & Packaging** | `jarvis/ui/` (`orb.py`, `hologram.py`, `wizard.py`, `tray.py`) & `packaging/build.ps1` | PySide6 Floating Orb + 8-tab HUD, Setup Wizard, PyInstaller `.exe` & Inno installer |
 
-## 🚀 Quick Start
-
-> [!TIP]
-> The commands below apply once the documented source tree (`requirements.txt`, `install_ollama.ps1`, `setup_voice.ps1`, `jarvis_app.py`, `jarvis_cli.py`, `packaging/build.ps1`) is populated.
-
-### 1️⃣ Install Dependencies & Models
-
-```powershell
-pip install -r requirements.txt
-
-# Install Ollama + pull qwen3:4b (fits in 4 GB VRAM)
-powershell -ExecutionPolicy Bypass -File install_ollama.ps1
-
-# Download voice models (hey_jarvis wake word, Whisper small int8, Piper voice)
-powershell -ExecutionPolicy Bypass -File setup_voice.ps1
-```
-
-### 2️⃣ Launch Modes
-
-| Command | Mode |
-| --- | --- |
-| `python jarvis_app.py` | Hologram GUI + Floating Orb + Tray + First-Run Setup Wizard |
-| `python jarvis_app.py --mock` | Full GUI using the built-in `MockLLM` (no Ollama required) |
-| `python jarvis_cli.py --mock` | Interactive CLI using `MockLLM` |
-| `python jarvis_cli.py --mock --voice wake` | Voice wake-word loop in mock mode |
-
-Useful CLI flags (`jarvis_cli.py`): `--once "command"`, `--model qwen3:8b`, `--think on`, `--mock`, `--yes`, `--tools`, `--voice [wake|always|ptt]`, `--data-dir PATH`.
-
-### 3️⃣ Build & Evaluate
-
-```powershell
-# Build Windows .exe (dist\Jarvis\Jarvis.exe) & optional Inno Setup installer
-powershell -ExecutionPolicy Bypass -File packaging\build.ps1
-
-# Run test suite & multilingual command evaluations
-python -m pytest tests -v
-python eval_commands.py
-python eval_commands.py --backend ollama --lang ta
-```
-
-> [!CAUTION]
-> Unsigned local PyInstaller executables may trigger Windows SmartScreen or AV heuristics; sign `dist\Jarvis\Jarvis.exe` with a code-signing certificate before public distribution.
-
----
-
-## 🧩 Architecture
-
-```mermaid
-flowchart LR
-    UI["🪩 jarvis/ui/<br/>Orb, 8-Tab Hologram, Wizard, Tray"] <--> CORE["⚙️ jarvis/core/<br/>app.py, 3-Tier Permissions, keyring, Scheduler"]
-    CORE <--> BRAIN["🧠 jarvis/brain/<br/>Ollama Qwen3 / MockLLM, Router, Planner, Memory"]
-    CORE <--> AUDIO["🎙️ jarvis/audio/<br/>openWakeWord, VAD, Whisper, Piper / edge-tts"]
-    CORE <--> TOOLS["🛠️ jarvis/tools/<br/>pywinauto, Files, Web, OCR, Comms, MediaPipe"]
-    CORE <--> ADB["📱 jarvis/tools/android/<br/>Wireless ADB, FLAG_SECURE Guard, scrcpy"]
-    PLUGINS["🔌 plugins/<br/>Drop-in @tool Modules"] -.-> TOOLS
-    classDef ui fill:#2563eb,stroke:#93c5fd,color:#fff
-    classDef core fill:#7c3aed,stroke:#c4b5fd,color:#fff
-    classDef ext fill:#0f766e,stroke:#5eead4,color:#fff
-    class UI ui
-    class CORE,BRAIN core
-    class AUDIO,TOOLS,ADB,PLUGINS ext
-```
+</details>
 
 <details>
-<summary><b>📁 Project Structure</b></summary>
+<summary><b>Target Launch Commands (Once Source Tree Is Committed)</b></summary>
 
-<br>
+```powershell
+# 1. Install dependencies, Ollama (qwen3:4b) & CPU voice models
+pip install -r requirements.txt
+powershell -ExecutionPolicy Bypass -File install_ollama.ps1
+powershell -ExecutionPolicy Bypass -File setup_voice.ps1
 
-**Currently committed in this repository:**
+# 2. Launch GUI, Mock mode, or Voice CLI
+python jarvis_app.py                  # Hologram GUI + Floating Orb + Setup Wizard
+python jarvis_app.py --mock           # Full GUI without Ollama
+python jarvis_cli.py --mock --voice wake
 
-```text
-JARVIS-/
-├── assets/
-│   └── banner.svg          # Repository hero banner
-└── README.md               # Architecture & command specification
-```
-
-**Documented 10-phase target layout (from specification):**
-
-```text
-JARVIS-/
-├── jarvis/
-│   ├── core/               # app.py, config.py, db.py, actionlog.py, permissions.py, secrets.py, scheduler.py, macros.py, events.py
-│   ├── brain/              # llm.py, agent.py, router.py, planner.py, connectivity.py, memory.py, prompts.py
-│   ├── audio/              # wake.py, vad.py, stt.py, tts.py, pipeline.py
-│   ├── tools/              # System, pywinauto, Files + Undo, Web, OCR, Daily, Comms, MediaPipe gestures, Macros
-│   │   └── android/        # adb_client.py, android_tools.py (Wireless ADB, FLAG_SECURE guard, scrcpy)
-│   └── ui/                 # orb.py, hologram.py, wizard.py, tray.py, theme.py
-├── plugins/                # example_plugin.py (@tool drop-ins)
-├── packaging/              # jarvis.spec, jarvis_setup.iss, build.ps1
-├── jarvis_app.py           # GUI + Orb + Tray launcher
-├── jarvis_cli.py           # CLI launcher
-├── install_ollama.ps1      # Ollama + qwen3:4b setup script
-├── setup_voice.ps1         # Wake word, Whisper & Piper downloader
-├── eval_commands.py        # English / Tamil command evaluator
-└── requirements.txt        # Python dependencies
+# 3. Package & Evaluate
+powershell -ExecutionPolicy Bypass -File packaging\build.ps1
+python -m pytest tests -v
+python eval_commands.py --backend ollama --lang ta
 ```
 
 </details>
