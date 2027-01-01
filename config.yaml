@@ -1,0 +1,189 @@
+# JARVIS configuration (Phase 1)
+# Every value is optional - missing keys fall back to built-in defaults.
+
+assistant:
+  name: JARVIS
+  # friend | professional | silent
+  mode: friend
+  # en | ta | mixed
+  language: en
+  wake_word: hey_jarvis
+  wake_replies:
+    - "Yes boss"
+    - "Sollunga boss"
+    - "At your service"
+  # extra persona text appended to the system prompt
+  persona_prompt: ""
+
+brain:
+  # hybrid = Frontier Cloud AI when key + internet available, auto-fallback to local Ollama offline
+  provider: hybrid
+  cloud:
+    provider: gemini             # gemini | groq | openrouter | openai | custom
+    model: gemini-2.5-flash      # gemini-2.5-flash | llama-3.3-70b-versatile | gpt-4o-mini
+    base_url: ""                 # only required for custom OpenAI-compatible endpoints
+    request_timeout: 45
+  # Local Ollama fallback settings
+  model: qwen2.5:1.5b
+  model_complex: qwen3:8b
+  temperature: 0.2
+  top_p: 0.9
+  num_ctx: 2048
+  max_output_tokens: 512
+  # Qwen3 thinking: off for fast commands, on for hard reasoning (CLI: /think on)
+  think: false
+  keep_alive: 2m
+  request_timeout: 180
+  fast_path: true
+  # true = built-in offline mock brain (no Ollama). CLI flag --mock sets this too.
+  dry_run: false
+  max_tool_iterations: 8
+  max_tools_per_request: 14
+  # when the tool list grows large, send only tools relevant to the request
+  tool_retrieval: true
+  history_turns: 8
+
+tools:
+  confirmation_timeout_seconds: 60
+  max_file_read_bytes: 131072
+  max_search_results: 50
+  max_list_entries: 200
+  screenshot_dir: ~/Pictures/Jarvis
+  # JARVIS refuses to modify system paths unless this is true
+  allow_system_paths: false
+  create_parent_dirs: true
+  command_timeout_seconds: 60
+  max_command_output_chars: 4000
+  # KILL SWITCH: set power_commands_enabled to false and JARVIS will never
+  # shutdown/restart/sleep/hibernate this PC, no matter what any tool or model asks.
+  power_commands_enabled: true
+  power_grace_seconds: 30    # minimum abort window before the PC powers down
+
+permissions:
+  # tools in this list run without confirmation (persisted with /permissions save)
+  allow: []
+  # tools in this list never run
+  deny: []
+
+apps:
+  # name: path-or-url aliases for open_app
+  aliases: {}
+
+plugins:
+  enabled: true
+  dir: plugins
+
+storage:
+  # db and logs live here; override with JARVIS_DATA_DIR
+  data_dir: "%APPDATA%/Jarvis"
+
+logging:
+  level: INFO
+  console: true
+
+voice:
+  enabled: false
+  # wake = say "hey jarvis" | always = always-listening | ptt = push-to-talk
+  mode: wake
+  sample_rate: 16000
+  input_device: null            # device index, name substring, or null for default mic
+  barge_in_with_wake_word: true # say "hey jarvis" while JARVIS talks = instant stop
+  listen_timeout_seconds: 8
+  no_wake_replies_seconds: 6    # go back to wake-listening after this much silence
+  wake:
+    word: hey_jarvis
+    threshold: 0.5
+    refractory_seconds: 2.0
+  wake_replies:
+    - "Yes boss"
+    - "Sollunga boss"
+    - "At your service"
+    - "Eppadi help pannanum boss?"
+  stt:                          # faster-whisper, CPU only (VRAM stays with the LLM)
+    model: small                # tiny | base | small | medium
+    compute: int8
+    device: cpu
+    language: ""                # "" = auto-detect (English / Tamil / Tanglish)
+    beam_size: 1                # 1 = greedy (fast), 5 = most accurate
+    initial_prompt: ""
+    confidence_threshold: 0.55  # below this JARVIS asks "did you mean ...?"
+    confirm_low_confidence: true
+  vad:
+    engine: auto                # auto | webrtcvad | energy
+    silence_timeout_ms: 700
+    min_speech_ms: 250
+    max_utterance_seconds: 15
+    energy_threshold: 300
+  tts:
+    engine: auto                # auto | piper | sapi | edge
+    voice: en_GB-alan-medium    # offline British Piper fallback (online uses en-GB-RyanNeural)
+    english_voice: en-GB-RyanNeural
+    tamil_voice: ta-IN-ValluvarNeural
+    pitch: "-3Hz"
+    natural_online: true        # natural British JARVIS voice when online
+    model_dir: "%APPDATA%/Jarvis/voices"
+    speed: 1.0
+    online_tamil: true          # use edge-tts for Tamil replies when online
+
+ui:
+  theme: cyan                   # cyan | emerald | amber | crimson
+  glow_intensity: 0.85
+  orb_size: 76
+  hologram_effects: true
+  performance_mode: false
+  font_family: Consolas
+  animation_speed: 1.0
+  dark_mode: true
+  hud_sounds: true
+  speak_chat_replies: true
+  start_with_windows: false
+  hotkey_toggle: "ctrl+alt+j"
+  hotkey_ptt: "ctrl+alt+space"
+  first_run_complete: false
+
+alerts:
+  spoken_enabled: true
+  battery_enabled: true
+  battery_thresholds: [20, 10, 5]
+  storage_enabled: true
+  disk_low_gb: 10.0
+  health_enabled: true
+  cpu_threshold: 92
+  ram_threshold: 90
+  temp_threshold: 85.0
+  clipboard_history_enabled: true
+  quiet_hours_enabled: false
+  quiet_start: "23:00"
+  quiet_end: "07:00"
+
+comms:
+  email:
+    address: ""
+    imap_host: imap.gmail.com
+    smtp_host: smtp.gmail.com
+    smtp_port: 465
+    oauth_credentials_path: ""
+    auto_check: false
+    poll_interval_minutes: 15
+    trusted_auto_reply: []
+  telegram:
+    enabled: false
+    default_chat_id: ""
+    allowed_user_ids: []
+
+gestures:
+  camera_index: 0
+  target_fps: 30
+  sensitivity: 1.4
+  smoothing: 0.45
+  pinch_threshold: 0.055
+  active_region: [0.30, 0.42, 0.72, 0.76]
+  show_preview_window: false
+
+android:
+  enabled: true
+  adb_path: ""
+  scrcpy_path: ""
+  vision_model: qwen2.5vl
+  allow_pin_unlock: false
+  auto_reconnect: true

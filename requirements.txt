@@ -1,0 +1,57 @@
+# JARVIS Desktop AI Assistant requirements
+# Install all core + UI + Web + Gestures + Android libraries:
+#   pip install -r requirements.txt
+
+# --- LLM (hybrid cloud + local Ollama) ---
+ollama>=0.4.1
+httpx>=0.27
+PyYAML>=6.0.1
+numpy>=1.24
+
+# --- System / desktop / UI automation ---
+psutil>=5.9
+pywin32>=306
+pycaw>=20230407
+comtypes>=1.2
+screen-brightness-control>=0.20
+pyautogui>=0.9.54
+pygetwindow>=0.0.9
+pywinauto>=0.6.8
+Pillow>=10.0
+pyperclip>=1.8.2
+
+# --- Voice (wake word, STT, TTS - CPU-only) ---
+faster-whisper>=1.0
+openwakeword>=0.6.0
+onnxruntime>=1.16
+sounddevice>=0.4.6
+webrtcvad-wheels>=2.0.14
+piper-tts>=1.3
+edge-tts>=6.1
+pygame>=2.5
+
+# --- UI (Floating Orb & Hologram HUD) ---
+PySide6>=6.6
+keyboard>=0.13.5
+
+# --- Online Web Search & Reading ---
+ddgs>=9.0
+trafilatura>=2.0
+
+# --- Daily-Life, OCR, Email/Calendar & Comms ---
+rapidocr-onnxruntime>=1.4
+python-telegram-bot>=21.0
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.0
+keyring>=25.0
+
+# --- Hand Gestures ---
+mediapipe>=0.10
+opencv-python>=4.9
+
+# --- Android Control (Wireless ADB) ---
+adbutils>=2.0
+
+# --- Tests & Packaging ---
+pytest>=7.4
+pyinstaller>=6.0
