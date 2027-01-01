@@ -10,6 +10,9 @@
 ![PySide6](https://img.shields.io/badge/HUD-PySide6_Hologram_Orb-818CF8?style=for-the-badge)
 ![ADB](https://img.shields.io/badge/Android-Wireless_ADB_%2B_scrcpy-10B981?style=for-the-badge&logo=android&logoColor=white)
 
+[![Author](https://img.shields.io/badge/BUILT_BY-mxcro--exe-0F172A?style=for-the-badge&logo=github)](https://github.com/mxcro-exe)
+[![License](https://img.shields.io/badge/LICENSE-PROPRIETARY_%C2%A9_mxcro-EF4444?style=for-the-badge)](./LICENSE)
+
 </div>
 
 > **Offline-first 10-phase Windows desktop & Android AI assistant** engineered for `16 GB RAM / 4 GB VRAM (RTX 3050)` laptops: **CPU runs voice (wake word, STT, TTS)** so GPU VRAM stays dedicated to local **Ollama (`qwen2.5:1.5b` / `qwen3:4b` / `qwen3:8b`)** — plus optional **Hybrid Cloud AI** (`Gemini 2.5 Flash`, `Groq`, `OpenRouter`, `OpenAI`) with automatic offline fallback.
@@ -105,6 +108,15 @@ pytest
 
 - **Download:** [JARVIS- `v1.0-release` (`main.jarvis.zip` · 1.35 GB)](https://github.com/mxcro-exe/JARVIS-/releases/tag/v1.0-release)
 - **Secrets Hygiene:** Store personal API tokens inside Windows Credential Manager (`keyring`) or local environment variables — never commit keys.
+
+---
+
+## License & Author
+
+**Built & Maintained by [mxcro (`mxcro-exe`)](https://github.com/mxcro-exe)**  
+**Copyright © 2026–2027 mxcro (mxcro-exe). All Rights Reserved.**
+
+This project (*JARVIS — Offline-First Desktop & Android AI Assistant*) is distributed under a **Proprietary Software License — All Rights Reserved**. See [`LICENSE`](./LICENSE) for full terms, third-party exclusions, and authorization contact details.
 
 <div align="center">
 <br/>
