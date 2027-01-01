@@ -1,140 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="JARVIS AI">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="JARVIS AI Arc Reactor HUD">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#040812"/>
-      <stop offset="55%" stop-color="#071B2C"/>
-      <stop offset="100%" stop-color="#040812"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00E5FF"/>
-      <stop offset="50%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#00E5FF"/>
-      <animate attributeName="x1" values="-50%;50%;-50%" dur="9s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="150%;250%;150%" dur="9s" repeatCount="indefinite"/>
-    </linearGradient>
-    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    <radialGradient id="jvBg" cx="24%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#07263D"/>
+      <stop offset="50%" stop-color="#040D1B"/>
+      <stop offset="100%" stop-color="#02050B"/>
     </radialGradient>
-    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    <pattern id="jvHex" width="44" height="38" patternUnits="userSpaceOnUse">
+      <path d="M11 0 L33 0 L44 19 L33 38 L11 38 L0 19 Z" fill="none" stroke="rgba(0,229,255,0.06)" stroke-width="1"/>
     </pattern>
-    <linearGradient id="scan" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="jvGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <clipPath id="cardClip"><rect x="12" y="12" width="1176" height="336" rx="22"/></clipPath>
+    <clipPath id="jvClip"><rect x="10" y="10" width="1180" height="360" rx="22"/></clipPath>
   </defs>
-
-  <g clip-path="url(#cardClip)">
-    <rect x="12" y="12" width="1176" height="336" fill="url(#bg)"/>
-    <rect x="12" y="12" width="1176" height="336" fill="url(#grid)">
-      <animateTransform attributeName="transform" type="translate" values="0,0; -40,40; 0,0" dur="22s" repeatCount="indefinite"/>
-    </rect>
-
-    <circle cx="240" cy="120" r="240" fill="url(#orb1)">
-      <animate attributeName="cx" values="200;420;200" dur="14s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="100;180;100" dur="11s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="940" cy="210" r="260" fill="url(#orb2)">
-      <animate attributeName="cx" values="980;820;980" dur="16s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="220;130;220" dur="12s" repeatCount="indefinite"/>
-    </circle>
-
-    <rect x="12" y="-60" width="1176" height="60" fill="url(#scan)">
-      <animate attributeName="y" values="-60;360;-60" dur="7.5s" repeatCount="indefinite"/>
-    </rect>
-
-    
-      <g transform="translate(955,152)" filter="url(#glow)">
-        <circle r="92" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="14 8" opacity="0.7">
-          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/>
-        </circle>
-        <circle r="68" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="48 18 12 18">
-          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
-        </circle>
-        <circle r="44" fill="rgba(0,229,255,0.12)" stroke="#00E5FF" stroke-width="2">
-          <animate attributeName="r" values="40;48;40" dur="2.6s" repeatCount="indefinite"/>
-        </circle>
-        <circle r="14" fill="#00E5FF">
-          <animate attributeName="opacity" values="0.65;1;0.65" dur="1.8s" repeatCount="indefinite"/>
-        </circle>
-        <g transform="translate(-45,98)" fill="#00E5FF">
-          <rect x="0" y="-6" width="5" height="12" rx="2"><animate attributeName="height" values="8;26;8" dur="0.9s" repeatCount="indefinite"/></rect>
-          <rect x="12" y="-12" width="5" height="24" rx="2"><animate attributeName="height" values="18;32;10;18" dur="1.1s" repeatCount="indefinite"/></rect>
-          <rect x="24" y="-8" width="5" height="16" rx="2"><animate attributeName="height" values="10;28;10" dur="0.75s" repeatCount="indefinite"/></rect>
-          <rect x="36" y="-15" width="5" height="30" rx="2"><animate attributeName="height" values="28;12;28" dur="1.0s" repeatCount="indefinite"/></rect>
-          <rect x="48" y="-10" width="5" height="20" rx="2"><animate attributeName="height" values="12;26;12" dur="0.85s" repeatCount="indefinite"/></rect>
-          <rect x="60" y="-6" width="5" height="12" rx="2"><animate attributeName="height" values="20;8;20" dur="1.2s" repeatCount="indefinite"/></rect>
-          <rect x="72" y="-11" width="5" height="22" rx="2"><animate attributeName="height" values="10;24;10" dur="0.95s" repeatCount="indefinite"/></rect>
-          <rect x="84" y="-5" width="5" height="10" rx="2"><animate attributeName="height" values="8;18;8" dur="0.8s" repeatCount="indefinite"/></rect>
-        </g>
-      </g>
-
-    <g fill="#00E5FF" opacity="0.65">
-      <circle cx="140" cy="60" r="2"><animate attributeName="cy" values="80;40;80" dur="5s" repeatCount="indefinite"/></circle>
-      <circle cx="480" cy="90" r="1.5" fill="#3B82F6"><animate attributeName="cy" values="100;50;100" dur="6.2s" repeatCount="indefinite"/></circle>
-      <circle cx="670" cy="220" r="2"><animate attributeName="cy" values="235;190;235" dur="4.8s" repeatCount="indefinite"/></circle>
-      <circle cx="760" cy="70" r="1.8" fill="#3B82F6"><animate attributeName="cy" values="90;50;90" dur="7s" repeatCount="indefinite"/></circle>
+  <g clip-path="url(#jvClip)">
+    <rect x="10" y="10" width="1180" height="360" fill="url(#jvBg)"/>
+    <rect x="10" y="10" width="1180" height="360" fill="url(#jvHex)"/>
+    <!-- Corner HUD Brackets -->
+    <g stroke="#00E5FF" stroke-width="2.5" fill="none" opacity="0.7">
+      <path d="M36,64 L36,36 L74,36"/><path d="M1126,36 L1164,36 L1164,64"/>
+      <path d="M36,316 L36,344 L74,344"/><path d="M1126,344 L1164,344 L1164,316"/>
     </g>
-
-    <g transform="translate(92, 62)">
-      <rect width="276" height="28" rx="14" fill="rgba(255,255,255,0.06)" stroke="#00E5FF" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="16" cy="14" r="4.5" fill="#00E5FF" filter="url(#glow)">
-        <animate attributeName="r" values="3.5;5.2;3.5" dur="1.8s" repeatCount="indefinite"/>
+    <!-- Left Giant Rotating Arc Reactor -->
+    <g transform="translate(230,174)" filter="url(#jvGlow)">
+      <circle r="118" fill="none" stroke="#00E5FF" stroke-width="1.2" stroke-dasharray="18 8 4 8" opacity="0.65">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
       </circle>
-      <text x="30" y="18.5" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.4" fill="#E2E8F0">LIVE · OLLAMA + QWEN3 + VOICE</text>
-    </g>
-
-    <text x="92" y="170" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.2" fill="#FFFFFF" filter="url(#glow)">JARVIS AI</text>
-    <rect x="92" y="186" width="210" height="4" rx="2" fill="url(#accent)">
-      <animate attributeName="width" values="120;320;120" dur="6s" repeatCount="indefinite"/>
-    </rect>
-    <text x="92" y="226" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="19" font-weight="500" fill="rgba(226,232,240,0.86)">Offline-First Desktop &amp; Android Assistant · Ollama + Voice + Hologram HUD</text>
-
-    
-    <g transform="translate(92, 272)">
-      <rect width="218" height="44" rx="10" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-      <circle cx="18" cy="22" r="4" fill="#00E5FF">
-        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
+      <circle r="94" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="40 16 14 16">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="13s" repeatCount="indefinite"/>
       </circle>
-      <text x="32" y="18" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="1.4" fill="rgba(226,232,240,0.62)">LLM ENGINE</text>
-      <text x="32" y="34" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#F8FAFC">Ollama · Qwen3 4B</text>
-    </g>
-    <g transform="translate(340, 272)">
-      <rect width="218" height="44" rx="10" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-      <circle cx="18" cy="22" r="4" fill="#00E5FF">
-        <animate attributeName="opacity" values="1;0.25;1" dur="2.6s" repeatCount="indefinite"/>
+      <circle r="68" fill="rgba(0,229,255,0.12)" stroke="#00E5FF" stroke-width="2.5">
+        <animate attributeName="r" values="64;72;64" dur="2.6s" repeatCount="indefinite"/>
       </circle>
-      <text x="32" y="18" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="1.4" fill="rgba(226,232,240,0.62)">VOICE</text>
-      <text x="32" y="34" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#F8FAFC">Whisper + Piper TTS</text>
-    </g>
-    <g transform="translate(588, 272)">
-      <rect width="218" height="44" rx="10" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-      <circle cx="18" cy="22" r="4" fill="#00E5FF">
-        <animate attributeName="opacity" values="1;0.25;1" dur="3.0s" repeatCount="indefinite"/>
+      <polygon points="0,-46 40,23 -40,23" fill="none" stroke="#7DD3FC" stroke-width="2.5">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/>
+      </polygon>
+      <circle r="22" fill="#00E5FF" opacity="0.9">
+        <animate attributeName="r" values="18;25;18" dur="1.7s" repeatCount="indefinite"/>
       </circle>
-      <text x="32" y="18" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="1.4" fill="rgba(226,232,240,0.62)">UI HUD</text>
-      <text x="32" y="34" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#F8FAFC">PySide6 Orb + Gestures</text>
+      <circle r="10" fill="#FFFFFF"/>
     </g>
-    <g transform="translate(836, 272)">
-      <rect width="218" height="44" rx="10" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-      <circle cx="18" cy="22" r="4" fill="#00E5FF">
-        <animate attributeName="opacity" values="1;0.25;1" dur="3.4s" repeatCount="indefinite"/>
-      </circle>
-      <text x="32" y="18" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="1.4" fill="rgba(226,232,240,0.62)">PACKAGE</text>
-      <text x="32" y="34" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700" fill="#F8FAFC">1.35 GB Release</text>
+    <!-- Center/Right Command Readout -->
+    <g transform="translate(405,78)">
+      <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="2.6" fill="#00E5FF">● ONLINE · 10-PHASE DESKTOP &amp; ANDROID AI CORE</text>
+      <text x="0" y="74" font-family="Segoe UI, Inter, sans-serif" font-size="74" font-weight="900" letter-spacing="2" fill="#FFFFFF" filter="url(#jvGlow)">J.A.R.V.I.S</text>
+      <text x="0" y="106" font-family="Segoe UI, sans-serif" font-size="18.5" fill="rgba(226,232,240,0.88)">Hybrid Cloud + Local Ollama · CPU Voice Pipeline · Hologram Orb HUD</text>
+      <!-- Mini Terminal Panel -->
+      <rect x="0" y="128" width="710" height="82" rx="12" fill="rgba(2,8,19,0.78)" stroke="rgba(0,229,255,0.42)" stroke-width="1.2"/>
+      <text x="18" y="152" font-family="JetBrains Mono, monospace" font-size="12" fill="#34D399">&gt; &quot;hey jarvis, volume 40 pannu &amp; read my screen&quot;</text>
+      <text x="18" y="174" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#7DD3FC">[WAKE: openWakeWord] [STT: Whisper small int8 CPU] [LLM: qwen3:4b / Gemini]</text>
+      <text x="18" y="196" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#FDE68A">[ADB: Wireless + FLAG_SECURE Guard] [GESTURE: MediaPipe] [PACK: 1.35 GB]</text>
     </g>
+    <!-- Live Bottom Voice Equalizer -->
+    <g opacity="0.65"><rect x="68" y="318" width="16" height="8" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="8;22;8" dur="0.70s" repeatCount="indefinite"/><animate attributeName="y" values="332;318;332" dur="0.70s" repeatCount="indefinite"/></rect><rect x="106" y="318" width="16" height="15" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="15;33;15" dur="0.87s" repeatCount="indefinite"/><animate attributeName="y" values="325;307;325" dur="0.87s" repeatCount="indefinite"/></rect><rect x="144" y="318" width="16" height="22" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="22;44;22" dur="1.04s" repeatCount="indefinite"/><animate attributeName="y" values="318;296;318" dur="1.04s" repeatCount="indefinite"/></rect><rect x="182" y="318" width="16" height="11" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="11;31;11" dur="1.21s" repeatCount="indefinite"/><animate attributeName="y" values="329;309;329" dur="1.21s" repeatCount="indefinite"/></rect><rect x="220" y="318" width="16" height="18" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="18;42;18" dur="1.38s" repeatCount="indefinite"/><animate attributeName="y" values="322;298;322" dur="1.38s" repeatCount="indefinite"/></rect><rect x="258" y="318" width="16" height="25" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="25;29;25" dur="0.70s" repeatCount="indefinite"/><animate attributeName="y" values="315;311;315" dur="0.70s" repeatCount="indefinite"/></rect><rect x="296" y="318" width="16" height="14" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="14;40;14" dur="0.87s" repeatCount="indefinite"/><animate attributeName="y" values="326;300;326" dur="0.87s" repeatCount="indefinite"/></rect><rect x="334" y="318" width="16" height="21" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="21;27;21" dur="1.04s" repeatCount="indefinite"/><animate attributeName="y" values="319;313;319" dur="1.04s" repeatCount="indefinite"/></rect><rect x="372" y="318" width="16" height="10" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="10;38;10" dur="1.21s" repeatCount="indefinite"/><animate attributeName="y" values="330;302;330" dur="1.21s" repeatCount="indefinite"/></rect><rect x="410" y="318" width="16" height="17" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="17;25;17" dur="1.38s" repeatCount="indefinite"/><animate attributeName="y" values="323;315;323" dur="1.38s" repeatCount="indefinite"/></rect><rect x="448" y="318" width="16" height="24" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="24;36;24" dur="0.70s" repeatCount="indefinite"/><animate attributeName="y" values="316;304;316" dur="0.70s" repeatCount="indefinite"/></rect><rect x="486" y="318" width="16" height="13" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="13;23;13" dur="0.87s" repeatCount="indefinite"/><animate attributeName="y" values="327;317;327" dur="0.87s" repeatCount="indefinite"/></rect><rect x="524" y="318" width="16" height="20" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="20;34;20" dur="1.04s" repeatCount="indefinite"/><animate attributeName="y" values="320;306;320" dur="1.04s" repeatCount="indefinite"/></rect><rect x="562" y="318" width="16" height="9" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="9;45;9" dur="1.21s" repeatCount="indefinite"/><animate attributeName="y" values="331;295;331" dur="1.21s" repeatCount="indefinite"/></rect><rect x="600" y="318" width="16" height="16" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="16;32;16" dur="1.38s" repeatCount="indefinite"/><animate attributeName="y" values="324;308;324" dur="1.38s" repeatCount="indefinite"/></rect><rect x="638" y="318" width="16" height="23" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="23;43;23" dur="0.70s" repeatCount="indefinite"/><animate attributeName="y" values="317;297;317" dur="0.70s" repeatCount="indefinite"/></rect><rect x="676" y="318" width="16" height="12" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="12;30;12" dur="0.87s" repeatCount="indefinite"/><animate attributeName="y" values="328;310;328" dur="0.87s" repeatCount="indefinite"/></rect><rect x="714" y="318" width="16" height="19" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="19;41;19" dur="1.04s" repeatCount="indefinite"/><animate attributeName="y" values="321;299;321" dur="1.04s" repeatCount="indefinite"/></rect><rect x="752" y="318" width="16" height="8" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="8;28;8" dur="1.21s" repeatCount="indefinite"/><animate attributeName="y" values="332;312;332" dur="1.21s" repeatCount="indefinite"/></rect><rect x="790" y="318" width="16" height="15" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="15;39;15" dur="1.38s" repeatCount="indefinite"/><animate attributeName="y" values="325;301;325" dur="1.38s" repeatCount="indefinite"/></rect><rect x="828" y="318" width="16" height="22" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="22;26;22" dur="0.70s" repeatCount="indefinite"/><animate attributeName="y" values="318;314;318" dur="0.70s" repeatCount="indefinite"/></rect><rect x="866" y="318" width="16" height="11" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="11;37;11" dur="0.87s" repeatCount="indefinite"/><animate attributeName="y" values="329;303;329" dur="0.87s" repeatCount="indefinite"/></rect><rect x="904" y="318" width="16" height="18" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="18;24;18" dur="1.04s" repeatCount="indefinite"/><animate attributeName="y" values="322;316;322" dur="1.04s" repeatCount="indefinite"/></rect><rect x="942" y="318" width="16" height="25" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="25;35;25" dur="1.21s" repeatCount="indefinite"/><animate attributeName="y" values="315;305;315" dur="1.21s" repeatCount="indefinite"/></rect><rect x="980" y="318" width="16" height="14" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="14;22;14" dur="1.38s" repeatCount="indefinite"/><animate attributeName="y" values="326;318;326" dur="1.38s" repeatCount="indefinite"/></rect><rect x="1018" y="318" width="16" height="21" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="21;33;21" dur="0.70s" repeatCount="indefinite"/><animate attributeName="y" values="319;307;319" dur="0.70s" repeatCount="indefinite"/></rect><rect x="1056" y="318" width="16" height="10" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="10;44;10" dur="0.87s" repeatCount="indefinite"/><animate attributeName="y" values="330;296;330" dur="0.87s" repeatCount="indefinite"/></rect><rect x="1094" y="318" width="16" height="17" rx="3" fill="#00E5FF" opacity="0.55"><animate attributeName="height" values="17;31;17" dur="1.04s" repeatCount="indefinite"/><animate attributeName="y" values="323;309;323" dur="1.04s" repeatCount="indefinite"/></rect></g>
   </g>
-
-  <rect x="12" y="12" width="1176" height="336" rx="22" fill="none" stroke="url(#accent)" stroke-width="2" stroke-opacity="0.78"/>
+  <rect x="10" y="10" width="1180" height="360" rx="22" fill="none" stroke="#00E5FF" stroke-width="1.8" stroke-opacity="0.65"/>
 </svg>
